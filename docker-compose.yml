@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  scheduler-service:
+    build: ./scheduler-service
+    depends_on:
+      - rabbitmq
+    ports:
+      - "50051:50051"
+    environment:
+      - RABBITMQ_URL=amqp://rabbitmq
+
+  api-service:
+    build: ./api-service
+    depends_on:
+      - scheduler-service
+      - rabbitmq
+    ports:
+      - "3000:3000"
+    environment:
+      - RABBITMQ_URL=amqp://rabbitmq
+      - SCHEDULER_SERVICE_HOST=scheduler-service
+      - SCHEDULER_SERVICE_PORT=50051

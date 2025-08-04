@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package task;
+
+service TaskService {
+  rpc CreateTask(Task) returns (TaskResponse);
+  rpc DeleteTask(TaskId) returns (TaskResponse);
+  rpc GetAllTasks(Empty) returns (TaskList);
+  rpc GetRunningTasks(Empty) returns (TaskList);
+}
+
+message Task {
+  string id = 1;
+  string name = 2;
+  bool isRunning = 3;
+}
+
+message TaskId {
+  string id = 1;
+}
+
+message TaskResponse {
+  string message = 1;
+}
+
+message TaskList {
+  repeated Task tasks = 1;
+}
+
+message Empty {}
